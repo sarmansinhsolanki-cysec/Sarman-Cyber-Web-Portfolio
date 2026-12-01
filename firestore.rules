@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isPortfolioAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'liXwRRb8xVdDBGVTP8N1XwIJAMz1';
+    }
+
+    match /ctfEntries/{entryId} {
+      allow read: if true;
+      allow create: if isPortfolioAdmin()
+        && request.resource.data.keys().hasOnly([
+          'title', 'year', 'detail', 'focus', 'link', 'image', 'createdAt', 'createdBy'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.year is string
+        && request.resource.data.year.size() <= 20
+        && request.resource.data.detail is string
+        && request.resource.data.detail.size() > 0
+        && request.resource.data.detail.size() <= 500
+        && request.resource.data.focus is string
+        && request.resource.data.focus.size() <= 100
+        && request.resource.data.link is string
+        && request.resource.data.link.size() <= 500
+        && (request.resource.data.link == '' || request.resource.data.link.matches('https://.*'))
+        && request.resource.data.image is string
+        && request.resource.data.image.size() <= 800000
+        && (request.resource.data.image == ''
+          || request.resource.data.image.matches('https://.*')
+          || request.resource.data.image.matches('data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}'))
+        && request.resource.data.createdBy == request.auth.uid;
+      allow delete: if isPortfolioAdmin();
+      allow update: if false;
+    }
+  }
+}

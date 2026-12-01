@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080626">
+  <meta name="description" content="Sarmansinh Solanki — Web Application Security portfolio opening.">
+  <title>Selected focus — Sarmansinh Solanki</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: #1b1b1b; color: #f4f5f8; font-family: Arial, sans-serif; }
+    main { width: min(100%, 900px); text-align: center; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
+    .card { overflow: hidden; border-radius: 5px; background: #eaebff; color: #111322; text-align: left; box-shadow: 0 16px 45px rgba(0,0,0,.22); animation: enter .7s both; }
+    .card:nth-child(2) { animation-delay: .15s; }
+    .card:nth-child(3) { animation-delay: .3s; }
+    .card img { display: block; width: 100%; aspect-ratio: 1 / 1.06; object-fit: cover; background: #243bea; }
+    .caption { min-height: 112px; padding: 12px 13px; }
+    .caption h2 { margin: 0; font: 500 clamp(15px, 1.55vw, 20px)/1.12 Georgia, serif; letter-spacing: -.04em; }
+    .caption p { margin: 12px 0 0; color: #3d3d4a; font: 10px ui-monospace, monospace; }
+    .continue { display: inline-block; margin-top: 26px; color: #d1ed54; font: 11px ui-monospace, monospace; text-decoration: none; }
+    body { position:relative; isolation:isolate; background:radial-gradient(ellipse at 50% 45%,#1017a9 0%,#080b58 48%,#030626 88%); }
+    body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.25; background:radial-gradient(circle,rgba(112,126,255,.5) 0 1px,transparent 1.4px),repeating-linear-gradient(0deg,rgba(255,20,50,.12) 0 1px,transparent 1px 4px); background-size:5px 5px,auto; }
+    .gallery { gap:clamp(12px,2vw,22px); }
+    .card { border:1px solid rgba(255,44,70,.54); border-radius:0; background:#080b38; color:#f5f4fc; box-shadow:5px 5px 0 rgba(255,24,55,.24),-3px -3px 0 rgba(32,52,255,.28); }
+    .card img { image-rendering:pixelated; background:#111aff; filter:saturate(1.25) contrast(1.12); }
+    .caption { border-top:1px solid rgba(255,48,72,.36); }
+    .caption h2 { color:#ff465b; text-shadow:1px 0 #2538ff; }
+    .caption p { color:#c1c8ec; }
+    .continue { color:#ff5266; text-shadow:1px 0 #2939ff; }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) { main { width: min(100%, 400px); } .gallery { grid-template-columns: 1fr; gap: 10px; } .card { display: grid; grid-template-columns: 92px minmax(0,1fr); } .card img { aspect-ratio: 1; } .caption { min-height: 0; align-self: center; padding: 12px; } .caption h2 { font-size: 16px; } .caption p { margin-top: 8px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="gallery" aria-label="Web application security focus areas">
+      <article class="card"><img src="images/perseus-pixel-art.png" alt="Red-and-blue pixel-art rendering of the Perseus statue holding Medusa’s head"><div class="caption"><h2>Web application security</h2><p>01 / TESTING</p></div></article>
+      <article class="card"><img src="images/chromostereo-02.png" alt="Pixel-art study of a red and blue geometric arch"><div class="caption"><h2>Authentication &amp; access control</h2><p>02 / AUDITING</p></div></article>
+      <article class="card"><img src="images/chromostereo-03.png" alt="Pixel-art study of a red stone figure with blue offset shading"><div class="caption"><h2>APIs, payloads &amp; writeups</h2><p>03 / RESEARCH</p></div></article>
+    </section>
+    <a class="continue" href="portfolio.html">CONTINUE TO PORTFOLIO ↓</a>
+  </main>
+</body>
+</html>

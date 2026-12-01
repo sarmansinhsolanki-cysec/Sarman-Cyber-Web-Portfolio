@@ -1,0 +1,72 @@
+[
+  {
+    "n": 1,
+    "title": "Digital fragmentation",
+    "source": "https://gftnforum.jp/partners-announcements/author/japan-fintech-festival",
+    "file": "option-01.jpg",
+    "ok": true
+  },
+  {
+    "n": 2,
+    "title": "Blue pixel face",
+    "source": "https://www.riskcoalition.org.uk/blog-posts/mind-the-gap-cyber-security-risk-in-the-new-normal-r4efw",
+    "file": "option-02.jpg",
+    "ok": true
+  },
+  {
+    "n": 3,
+    "title": "Electric pixel portrait",
+    "source": "https://www.iamfy.co/products/digital-pixelation-abstract-geometry-lady-10",
+    "file": "option-03.jpg",
+    "ok": true
+  },
+  {
+    "n": 4,
+    "title": "Dissolving data face",
+    "source": "https://www.dresnergroup.com/blog/why-your-data-won-t-last-forever-regardless-of-storage-medium",
+    "file": "option-04.jpg",
+    "ok": true
+  },
+  {
+    "n": 5,
+    "title": "Fragmented digital human",
+    "source": "https://www.hoover.org/research/defense-against-ai-dark-arts-threat-assessment-and-coalition-defense",
+    "file": "option-05.jpg",
+    "ok": true
+  },
+  {
+    "n": 6,
+    "title": "Threat intelligence profile",
+    "source": "https://www.yarix.com/Cyber-Security-Services/Red-Team-and-Cyber-Threat-Intelligence-Services",
+    "file": "option-06.jpg",
+    "ok": true
+  },
+  {
+    "n": 7,
+    "title": "Blue cube face",
+    "source": "https://brandauditors.com/blog/ai-for-branding/",
+    "ok": true,
+    "file": "option-07.jpg"
+  },
+  {
+    "n": 8,
+    "title": "Pixelated digital face",
+    "source": "https://www.maginative.com/article/mckinsey-unveils-lilli-its-own-generative-ai-assistant/",
+    "file": "option-08.jpg",
+    "ok": true
+  },
+  {
+    "n": 9,
+    "title": "Digital mosaic",
+    "source": "https://habr.com/ru/companies/digitalrightscenter/articles/677182/",
+    "file": "option-09.jpg",
+    "ok": true
+  },
+  {
+    "n": 10,
+    "title": "Deepfake digital identity",
+    "source": "https://simeononsecurity.com/articles/the-rise-of-deepfakes-the-threats-and-challenges-posed-by-synthetic-media/",
+    "file": "option-10.jpg",
+    "ok": true
+  }
+]

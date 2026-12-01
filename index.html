@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080626">
+  <title>200 OK — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; overflow: hidden; padding: 28px; background: #080b12; color: #edf2ff; font-family: "DM Mono", ui-monospace, Consolas, monospace; }
+    .page-number { position: fixed; top: 22px; right: 24px; font-size: 12px; }
+    .terminal { width: min(100%, 620px); transform: translateY(5px); }
+    .request, .response, .cursor { opacity: 0; animation: fade-in .9s ease forwards; }
+    .request { font: clamp(28px, 7vw, 76px)/1.35 "Press Start 2P", monospace; letter-spacing: .02em; animation-delay: .35s; }
+    .response { margin-top: 18px; color: #f4f5ff; font: clamp(10px, 1.2vw, 13px)/1.8 "Press Start 2P", monospace; animation-delay: 1.15s; }
+    .motto { display:flex; flex-wrap:wrap; gap:.42em; margin-top:18px; color:#f4f5ff; font:clamp(10px,1.2vw,13px)/1.8 "Press Start 2P",monospace; letter-spacing:0; text-shadow:2px 0 rgba(255,30,60,.72),-2px 0 rgba(35,54,255,.72); }
+    .motto span { opacity:0; transform:translateY(12px); animation:motto-word .75s ease forwards; }
+    .motto span:nth-child(1) { animation-delay:1.15s; }
+    .motto span:nth-child(2) { animation-delay:1.95s; }
+    .motto span:nth-child(3) { animation-delay:2.75s; }
+    .cursor { width: 7px; height: 2px; margin-top: 20px; background: #ff5b64; animation: fade-in .2s 1.85s forwards, blink 1s 2s steps(2, start) infinite; }
+    .arrow { margin-right: 6px; }
+    body { position:relative; isolation:isolate; background:#030626; }
+    .opening-bg { position:fixed; z-index:-2; inset:0; background:url("./images/alexander-opening-bg.png") center/cover no-repeat; transform:scale(1.01); animation:art-blink 4.8s ease-in-out infinite; will-change:opacity,filter; }
+    body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.28; background:radial-gradient(circle,rgba(112,126,255,.5) 0 1px,transparent 1.4px),repeating-linear-gradient(0deg,rgba(255,20,50,.12) 0 1px,transparent 1px 4px); background-size:5px 5px,auto; }
+    .page-number { color:#ff445b; }
+    .scroll-cue { position:fixed; left:50%; bottom:28px; z-index:1; transform:translateX(-50%); color:#f1f2ff; font:11px "DM Mono",ui-monospace,Consolas,monospace; letter-spacing:.08em; text-decoration:none; white-space:nowrap; }
+    .scroll-cue::after { content:" ↓"; color:#c9ed58; }
+    .request { color:#f7f5ff; text-shadow:4px 0 #ff3048,-4px 0 #252dff,0 0 26px rgba(35,54,255,.48); }
+    .response { color:#f4f5ff; text-shadow:2px 0 rgba(255,30,60,.72),-2px 0 rgba(35,54,255,.72); }
+    .cursor { background:#ff3048; box-shadow:2px 0 #2639ff; }
+    @keyframes fade-in { to { opacity: 1; } }
+    @keyframes motto-word { to { opacity:1; transform:translateY(0); } }
+    @keyframes blink { to { visibility: hidden; } }
+    @keyframes art-blink { 0%, 43%, 49%, 100% { opacity: 1; filter: brightness(1); } 45% { opacity: .36; filter: brightness(.58); } 47% { opacity: 1; filter: brightness(1); } }
+    @media (max-width: 600px) { .opening-bg { background-position: 62% center; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; } .request, .response, .cursor { opacity: 1; } .opening-bg { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="opening-bg" aria-hidden="true"></div>
+  <span class="page-number">01</span>
+  <main class="terminal" aria-label="Opening portfolio response">
+    <div class="request">SARMAN</div>
+    <div class="motto" aria-label="Veni. Vidi. Vici."><span>VENI.</span><span>VIDI.</span><span>VICI.</span></div>
+    <div class="cursor" aria-hidden="true"></div>
+  </main>
+  <p class="scroll-cue">SCROLL TO INTRODUCTION</p>
+  <script>
+    let touchStartY = null;
+    let navigating = false;
+    const openPortfolio = () => {
+      if (navigating) return;
+      navigating = true;
+      window.location.assign('portfolio.html#top');
+    };
+    window.addEventListener('wheel', (event) => {
+      if (event.deltaY > 0) { event.preventDefault(); openPortfolio(); }
+    }, { passive: false });
+    window.addEventListener('touchstart', (event) => {
+      touchStartY = event.changedTouches[0]?.clientY ?? null;
+    }, { passive: true });
+    window.addEventListener('touchend', (event) => {
+      const endY = event.changedTouches[0]?.clientY;
+      if (touchStartY !== null && endY !== undefined && touchStartY - endY > 32) openPortfolio();
+      touchStartY = null;
+    }, { passive: true });
+    window.addEventListener('keydown', (event) => {
+      if (['ArrowDown', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault();
+        openPortfolio();
+      }
+    });
+  </script>
+</body>
+</html>
