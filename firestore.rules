@@ -10,14 +10,15 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isPortfolioAdmin()
         && request.resource.data.keys().hasOnly([
-          'title', 'year', 'detail', 'focus', 'link', 'image', 'createdAt', 'createdBy'
+          'title', 'year', 'detail', 'focus', 'sections', 'link', 'image', 'createdAt', 'createdBy'
         ])
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.year is string
         && request.resource.data.detail is string
-        && request.resource.data.detail.size() > 0
         && request.resource.data.focus is string
+        && request.resource.data.sections is list
+        && request.resource.data.sections.size() <= 30
         && request.resource.data.link is string
         && (request.resource.data.link == '' || request.resource.data.link.matches('https://.*'))
         && request.resource.data.image is string
