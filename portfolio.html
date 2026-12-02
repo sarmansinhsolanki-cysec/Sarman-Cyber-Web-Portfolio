@@ -193,6 +193,25 @@
     @media (max-width: 700px) { .ctf::before { background-position:55% center; opacity:.84; } }
     @media (max-width: 700px) { .contact::before { background-position:center,62% center; background-size:cover,cover; opacity:.84; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .identity, .eyebrow { opacity: 1; transform: none; } }
+
+    /* ---- Structured CTF writeups (site colours: red #ff3048, blue #161fff, text #f5f3ff) ---- */
+    .section-editor { display: grid; gap: 10px; padding: 16px; border: 1px solid rgba(255,48,72,.28); background: #05082d; }
+    .section-editor textarea { min-height: 90px; resize: vertical; }
+    .section-editor input, .section-editor textarea { width: 100%; padding: 12px; border: 1px solid rgba(117,130,255,.38); background: #080b38; color: #f5f3ff; font: 400 12px var(--mono); outline: none; }
+    .section-editor input:focus, .section-editor textarea:focus { border-color: #ff3048; }
+    .section-editor .sec-remove { justify-self: start; }
+    .ctf-collapse summary { cursor: pointer; list-style: none; }
+    .ctf-collapse summary::-webkit-details-marker { display: none; }
+    .ctf-collapse summary::after { content: " +"; color: #ff3048; }
+    .ctf-collapse[open] summary::after { content: " −"; }
+    .ctf-body { margin-top: 18px; color: #c4c9e5; font: 400 13px/1.7 var(--mono); }
+    .ctf-para { margin: 0 0 10px; color: #c4c9e5; font: 400 13px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ctf-section { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,48,72,.28); }
+    .ctf-section-title { margin: 0 0 14px; color: #f5f3ff; font: 500 clamp(18px, 2.4vw, 24px)/1.2 var(--sans); letter-spacing: -.04em; text-shadow: 2px 0 rgba(255,48,72,.38),-1px 0 rgba(40,73,255,.5); }
+    .ctf-list-items { margin: 0 0 12px; padding-left: 20px; color: #c4c9e5; font: 400 13px/1.8 var(--mono); }
+    .ctf-step { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 14px; align-items: start; margin-bottom: 10px; padding: 14px 16px; border: 1px solid rgba(255,48,72,.35); background: linear-gradient(115deg, rgba(22,31,255,.18), transparent 70%), #05082d; }
+    .ctf-step-label { color: #ff3048; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; }
+    .ctf-step p { margin: 0; color: #f5f3ff; font: 400 13px/1.6 var(--mono); overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -243,7 +262,7 @@
             <form class="ctf-editor" id="ctf-form">
               <input id="ctf-title" type="text" placeholder="Event or challenge name" aria-label="Event or challenge name" required>
               <input id="ctf-year" type="text" placeholder="Year / placement" aria-label="Year or placement">
-              <textarea class="wide" id="ctf-detail" placeholder="Short result or writeup details" aria-label="Result or writeup details" required></textarea>
+              <textarea class="wide" id="ctf-detail" placeholder="Short summary (optional)" aria-label="Short summary"></textarea>
               <input id="ctf-focus" type="text" placeholder="Categories (e.g. Web · Crypto)" aria-label="Categories">
               <input id="ctf-link" type="url" placeholder="Optional writeup URL (https://...)" aria-label="Optional writeup URL">
               <input class="wide" id="ctf-image" type="url" placeholder="Optional thumbnail image URL (https://...)" aria-label="Optional thumbnail image URL">
@@ -252,6 +271,8 @@
                 <button class="admin-action" id="ctf-image-upload" type="button">UPLOAD CUSTOM IMAGE</button>
                 <span class="image-upload-name" id="ctf-image-name">Or choose an image from your device (JPEG, PNG, WebP)</span>
               </div>
+              <div class="wide" id="ctf-sections"></div>
+              <button class="admin-action wide" id="add-section" type="button">+ ADD SECTION</button>
               <div class="ctf-actions wide"><button class="admin-action" type="submit">SAVE CTF ENTRY</button><button class="admin-action" id="admin-logout" type="button">SIGN OUT</button></div>
             </form>
           </div>
