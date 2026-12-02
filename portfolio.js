@@ -76,10 +76,19 @@ function renderEntries(snapshot, canEdit, db) {
     } else {
       thumbnail = document.createElement("span"); thumbnail.className = "ctf-thumb-placeholder"; thumbnail.textContent = "CTF";
     }
+
+    // Collapsible block: the title is always visible, the writeup opens on click.
     const copy = document.createElement("div");
+    const details = document.createElement("details");
+    details.className = "ctf-collapse";
+    const summary = document.createElement("summary");
     const title = document.createElement("h3"); title.className = "ctf-name"; title.textContent = data.title || "CTF entry";
-    const detail = document.createElement("p"); detail.className = "ctf-detail"; detail.textContent = [data.year, data.detail].filter(Boolean).join(" · ");
-    copy.append(title, detail);
+    summary.append(title);
+    const meta = document.createElement("p"); meta.className = "ctf-detail"; meta.textContent = data.year || "";
+    const body = document.createElement("div"); body.className = "ctf-body"; body.textContent = data.detail || "";
+    details.append(summary, meta, body);
+    copy.append(details);
+
     const tag = document.createElement("span"); tag.className = "ctf-focus"; tag.textContent = data.focus || "CTF";
     const href = safeHttps(data.link || "");
     if (href) {
